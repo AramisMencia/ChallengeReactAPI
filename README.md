@@ -1,16 +1,71 @@
-# React + Vite
+# Nimble Gravity – React API Challenge
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Mini aplicación en React desarrollada como parte del proceso de selección para el rol de Junior Fullstack Developer.
 
-Currently, two official plugins are available:
+La aplicación permite:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+1. Obtener mis datos (o los datos) del candidato a través de su email.
+2. Consultar la lista de posiciones abiertas en Nimble Gravity.
+3. Enviar una postulación a una posición incluyendo la URL del repositorio en GitHub.
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Tecnologías utilizadas
 
-## Expanding the ESLint configuration
+- React (Vite)
+- JavaScript (ES6+)
+- Fetch API
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## 🧠 Decisiones técnicas
+
+- Separación de responsabilidades:
+  - `serv/api.js` centraliza las llamadas a la API.
+  - `JobLista` y `JobItem` como componentes independientes.
+- Manejo de:
+  - Estados de carga
+  - Estados de error
+  - Validación básica del input
+- Uso de `async/await` para correcto flujo asíncrono.
+- Validación de `response.ok` y `response.status`.
+- Manejo de errores provenientes del backend mostrando mensajes en UI.
+
+---
+
+## 📂 Estructura del proyecto
+
+src/
+ - comp/
+   - JobLista.jsx
+   - JobItem.jsx
+ - serv/
+   - api.js
+ - App.jsx
+ - main.jsx
+
+
+---
+
+## ⚙️ Cómo ejecutar el proyecto
+
+1. Clonar este repositorio:
+
+git clone https://github.com/AramisMencia/ChallengeReactAPI.git
+
+2. Instalar dependencias
+
+npm install
+
+3. Ejecutar el servidor 
+
+npm run dev
+
+4. Abrir en el navegador de forma local
+
+http://localhost:5173
+
+
+---
+
+Autor: Mencia, Aramis Oscar
