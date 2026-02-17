@@ -22,10 +22,22 @@ function JobItem({ job, candidate }) {
             setError(null);
             setMessage(null);
 
-            console.log("candidate.uuid:", candidate.uuid);
-            console.log("job.id:", job.id);
-            console.log("candidate.candidateId:", candidate.candidateId);
-            console.log("repoUrl:", repoUrl);
+            // Imprimir los datos que se envian. DEBUG
+            // console.log("candidate.uuid:", candidate.uuid);
+            // console.log("job.id:", job.id);
+            // console.log("job.title:", job.title);
+            // console.log("candidate.candidateId:", candidate.candidateId);
+            // console.log("repoUrl:", repoUrl);
+
+            console.log({
+                uuid: candidate.uuid,
+                jobId: job.id,
+                candidateId: candidate.candidateId,
+                repoUrl: repoUrl.trim(),
+            });
+
+            console.log("Candidate:", candidate);
+            console.log("Job:", job);
 
             // Enviar la postulación a la API
             const response = await fetch(
@@ -39,24 +51,30 @@ function JobItem({ job, candidate }) {
                         uuid: candidate.uuid,
                         jobId: job.id,
                         candidateId: candidate.candidateId,
-                        repoUrl: repoUrl,
+                        repoUrl: repoUrl.trim(),
+                        applicationId: candidate.applicationId,
                     }),
                 }
             );
 
-            if (!response.ok) {
+            // Imprimir la respuesta de la API. DEBUG
+            // Gracias a este bloque vi que el error es que la API espera que se envie tambien el applicationId, el cual no aparecia en las instrucciones proporcionadas por Email.
+            const errorText = await response.text();
+            console.log(response);
+
+            if (response.ok != true) {
                 throw new Error("Error al enviar la postulación");
             }
 
-            const data = await response.json();
-
-            if (data.ok) {
+            if (response.ok === true && response.status === 200) {
                 setMessage("Postulación enviada correctamente ✅");
             } else {
                 setError("La API respondió pero no fue exitosa");
             }
         } catch (err) {
             setError("Error al enviar la postulación");
+            // Imprimir el error. DEBUG
+            console.log("Error:", err);
         } finally {
             setLoading(false);
         }
